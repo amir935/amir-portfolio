@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import { SecHead } from '@/components/ui';
+import CardActions from '@/components/CardActions';
 import { projects } from '@/lib/content';
 
 // Line icons drawn on covers that have no screenshot, one per badge.
@@ -53,14 +54,24 @@ function Cover({ p }) {
 }
 
 function Card({ p }) {
-  const body = (
-    <>
-      <Cover p={p} />
-      <span className="pcard-badge">{p.tag}</span>
+  const link = p.demo || p.github;
+  return (
+    <article className={`pcard reveal tone-${slug(p.tag)}`}>
+      <div className="pcard-media">
+        <Cover p={p} />
+        <span className="pcard-badge">{p.tag}</span>
+        <CardActions title={p.title} demo={p.demo} github={p.github} coverSrc={p.cover?.src} />
+      </div>
       <div className="pcard-body">
         <h4>
-          {p.title}
-          {p.href && (
+          {link ? (
+            <a href={link} target="_blank" rel="noopener noreferrer">
+              {p.title}
+            </a>
+          ) : (
+            p.title
+          )}
+          {link && (
             <svg className="pcard-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
               <path d="M7 17L17 7M8 7h9v9" />
             </svg>
@@ -75,16 +86,7 @@ function Card({ p }) {
           </ul>
         )}
       </div>
-    </>
-  );
-
-  const cls = `pcard reveal tone-${slug(p.tag)}`;
-  return p.href ? (
-    <a className={cls} href={p.href} target="_blank" rel="noopener noreferrer">
-      {body}
-    </a>
-  ) : (
-    <article className={cls}>{body}</article>
+    </article>
   );
 }
 
